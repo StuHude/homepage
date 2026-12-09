@@ -63,6 +63,42 @@ const publications = [
   {
     year: 2026,
     selected: true,
+    topics: ["Streaming Video Understanding", "Multimodal Reasoning"],
+    image: "assets/pubs/thinking.png",
+    date: "2026-11",
+    title: "Thinking without Speaking: Continuous Latent Reasoning for Streaming Video Understanding",
+    authors: `${ME_EQ}, Xiangnan Wu<sup>*</sup>, Yu Chen, Chengqian Ma, Qianshan Wei, Weijie Wang, Shuang Chen, Hao-Xuan Ma, Jialie Shen, Haiyun Guo`,
+    shortVenue: "CVPR 2027 (Under Review)",
+    highlighted: false,
+    links: []
+  },
+  {
+    year: 2026,
+    selected: true,
+    topics: ["Streaming Video Understanding"],
+    image: "assets/pubs/beyond.png",
+    date: "2026-11",
+    title: "Beyond Static Snapshots: Differential Entity State Transitions for Streaming Video Understanding",
+    authors: `${ME_EQ}, Xiangnan Wu<sup>*</sup>, Chengqian Ma, Yu Chen, Pengyu Li, Haoxiao Wang, Yucheng Wu, Hao-Xuan Ma, Haiyun Guo`,
+    shortVenue: "CVPR 2027 (Under Review)",
+    highlighted: false,
+    links: []
+  },
+  {
+    year: 2026,
+    selected: true,
+    topics: ["Reinforcement Learning"],
+    image: "assets/pubs/factoropd.png",
+    date: "2026-09",
+    title: "FACTOR-OPD: Allocate Reward-Specific Credit Before Combining Policy Gradients",
+    authors: `Hao-Xuan Ma, ${ME}, Ruoxi Cheng, Xiaoliang Fu, Bowen Fang, Long Chen, Zhenguo Li, Han-Jia Ye`,
+    shortVenue: "ICLR 2027 (Under Review)",
+    highlighted: false,
+    links: [{ label: "OpenReview", url: "https://openreview.net/forum?id=BXfjcYNYkF" }]
+  },
+  {
+    year: 2026,
+    selected: true,
     topics: ["Generation & Embodied AI"],
     image: "assets/pubs/drivegen3d.png",
     date: "2026-03",
