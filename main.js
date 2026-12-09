@@ -85,7 +85,7 @@
                     <div class="publication-title">${pub.title}</div>
                     <div class="publication-authors">${pub.authors}</div>
                     <div class="publication-meta">
-                        <span class="publication-venue${pub.highlighted ? ' highlighted' : ''}">${pub.shortVenue || pub.venue + ', ' + pub.year}</span>
+                        <span class="publication-venue${pub.highlighted ? ' highlighted' : ''}${/under review/i.test(pub.shortVenue || '') ? ' review' : ''}">${pub.shortVenue || pub.venue + ', ' + pub.year}</span>
                         ${pub.links && pub.links.length ? `<span class="meta-sep">·</span>
                         <span class="publication-links">${pub.links.map(link => `<a href="${link.url}" target="_blank" rel="noopener">[${link.label}]</a>`).join(' ')}</span>` : ''}
                     </div>

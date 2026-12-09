@@ -912,3 +912,10 @@ h3[id^="topic-"],
   }
 }
 
+
+/* under-review venue badge: light blue */
+.publication-venue.review {
+  background: rgba(23, 114, 208, 0.10);
+  color: var(--blue-deep);
+}
+
