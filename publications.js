@@ -3,6 +3,7 @@
 // date: 录用/投稿时间 (YYYY-MM)，"Show by date" 视图按它从新到旧排序
 // image: 论文配图（放在 assets/pubs/ 下）；文件不存在时会自动隐藏图片位
 const ME = "<strong>Yicheng Xiao</strong>";
+const ME_EQ = "<strong>Yicheng Xiao<sup>*</sup></strong>";  // 共同一作（* 一起加粗）
 
 const publications = [
   {
@@ -12,7 +13,7 @@ const publications = [
     image: "assets/pubs/pixvl.png",
     date: "2026-12",
     title: "PixVL: Scaling for Pixel-Level MLLMs via Unified Mask–Text Consistency Training",
-    authors: `${ME}<sup>*</sup>, Haoxuan Ma<sup>*</sup>, Caorui Li, Yucheng Wu, Weijie Wang, Haoxiao Wang, Shuang Chen, Fan Yang, Haiyun Guo, Jinqiao Wang`,
+    authors: `${ME_EQ}, Haoxuan Ma<sup>*</sup>, Caorui Li, Yucheng Wu, Weijie Wang, Haoxiao Wang, Shuang Chen, Fan Yang, Haiyun Guo, Jinqiao Wang`,
     shortVenue: "AAAI 2027 Poster",
     highlighted: true,
     links: [{ label: "arXiv", url: "https://arxiv.org/abs/2608.01354" }]
@@ -24,7 +25,7 @@ const publications = [
     image: "assets/pubs/dlmr.png",
     date: "2026-05",
     title: "Dual-Latent Memory Routing for Vision-Language Reasoning",
-    authors: `Hao-Xuan Ma<sup>*</sup>, Jin-Fei Qi<sup>*</sup>, ${ME}<sup>*</sup>, Han-Jia Ye`,
+    authors: `Hao-Xuan Ma<sup>*</sup>, Jin-Fei Qi<sup>*</sup>, ${ME_EQ}, Han-Jia Ye`,
     shortVenue: "ICML 2026 Spotlight",
     highlighted: true,
     links: [
@@ -39,7 +40,7 @@ const publications = [
     image: "assets/pubs/pixclip.png",
     date: "2026-05",
     title: "PixCLIP: Towards Fine-grained Vision-Language Understanding via Any-granularity Pixel-Text Alignment",
-    authors: `${ME}<sup>*</sup>, Yu Chen<sup>*</sup>, Haoxuan Ma<sup>*</sup>, Jiale Hong, Caorui Li, Lingxiang Wu, Haiyun Guo, Jinqiao Wang`,
+    authors: `${ME_EQ}, Yu Chen<sup>*</sup>, Haoxuan Ma<sup>*</sup>, Jiale Hong, Caorui Li, Lingxiang Wu, Haiyun Guo, Jinqiao Wang`,
     shortVenue: "ICML 2026",
     highlighted: true,
     links: [
@@ -54,7 +55,7 @@ const publications = [
     image: "assets/pubs/pixelopsd.png",
     date: "2026-11",
     title: "Pixel-OPSD: Beyond Scalar Rewards for Pixel-Level MLLMs via On-Policy Self-Distillation",
-    authors: `${ME}<sup>*</sup>, Yanwen Ding<sup>*</sup>, Yucheng Wu, Zhengbo Zhang, Gengsheng Li, Hongyan An, Hao-Xuan Ma, Jialie Shen, Haiyun Guo, Jinqiao Wang`,
+    authors: `${ME_EQ}, Yanwen Ding<sup>*</sup>, Yucheng Wu, Zhengbo Zhang, Gengsheng Li, Hongyan An, Hao-Xuan Ma, Jialie Shen, Haiyun Guo, Jinqiao Wang`,
     shortVenue: "CVPR 2027 (Under Review)",
     highlighted: false,
     links: [{ label: "OpenReview", url: "https://openreview.net/forum?id=lJR5LEIuJi" }]
