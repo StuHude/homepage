@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yicheng Xiao | 肖以成</title>
+<meta name="description" content="Personal academic homepage of Yicheng Xiao.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<style>
+  :root { --fg:#1f2328; --muted:#59636e; --accent:#0b5cad; --bg:#fff; --line:#e5e7eb; --chip:#eef4fb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#e6edf3; --muted:#9198a1; --accent:#58a6ff; --bg:#0d1117; --line:#30363d; --chip:#16233a; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif; color:var(--fg); background:var(--bg); }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:900px; margin:0 auto; padding:0 20px; }
+  nav { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); z-index:10; }
+  nav .wrap { display:flex; align-items:center; gap:18px; height:56px; overflow-x:auto; }
+  nav .brand { font-weight:700; margin-right:auto; white-space:nowrap; color:var(--fg); }
+  nav a.l { color:var(--muted); white-space:nowrap; font-size:15px; }
+  #langBtn { border:1px solid var(--line); background:transparent; color:var(--fg); border-radius:6px; padding:3px 10px; cursor:pointer; font-size:14px; }
+  header { display:flex; gap:36px; align-items:center; padding:48px 0 24px; flex-wrap:wrap; }
+  header img { width:170px; height:170px; border-radius:50%; object-fit:cover; border:1px solid var(--line); }
+  header h1 { margin:0 0 4px; font-size:32px; }
+  .sub { color:var(--muted); margin:0 0 12px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; }
+  .links a { background:var(--chip); padding:3px 12px; border-radius:999px; font-size:14px; }
+  section { padding:20px 0; border-top:1px solid var(--line); scroll-margin-top:60px; }
+  h2 { font-size:22px; margin:8px 0 14px; }
+  ul.news { padding-left:0; list-style:none; margin:0; }
+  ul.news li { display:flex; gap:14px; margin-bottom:6px; }
+  ul.news .d { color:var(--muted); min-width:80px; font-variant-numeric:tabular-nums; }
+  .pub { margin-bottom:18px; }
+  .pub .t { font-weight:600; }
+  .pub .a, .pub .v { color:var(--muted); font-size:15px; }
+  .pub .a b { color:var(--fg); }
+  .pub .v i { color:var(--fg); }
+  .pub .pl a { font-size:13px; border:1px solid var(--line); border-radius:4px; padding:0 6px; margin-right:6px; }
+  .edu { display:flex; justify-content:space-between; gap:12px; margin-bottom:10px; flex-wrap:wrap; }
+  .edu .d { color:var(--muted); }
+  footer { color:var(--muted); font-size:13px; text-align:center; padding:30px 0 40px; border-top:1px solid var(--line); }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#" data-i18n="name"></a>
+  <a class="l" href="#about" data-i18n="nav_about"></a>
+  <a class="l" href="#news" data-i18n="nav_news"></a>
+  <a class="l" href="#pubs" data-i18n="nav_pubs"></a>
+  <a class="l" href="#edu" data-i18n="nav_edu"></a>
+  <button id="langBtn">中文</button>
+</div></nav>
+
+<main class="wrap">
+  <header>
+    <!-- 把你的照片命名为 photo.jpg 放在同一文件夹即可 -->
+    <img src="photo.jpg" alt="photo" onerror="this.src='https://api.dicebear.com/9.x/initials/svg?seed=YX&backgroundColor=0b5cad'">
+    <div>
+      <h1 data-i18n="name"></h1>
+      <p class="sub" data-i18n="title"></p>
+      <div class="links" id="links"></div>
+    </div>
+  </header>
+
+  <section id="about"><h2 data-i18n="nav_about"></h2><div data-i18n-html="bio"></div></section>
+  <section id="news"><h2 data-i18n="nav_news"></h2><ul class="news" id="newsList"></ul></section>
+  <section id="pubs"><h2 data-i18n="nav_pubs"></h2><p class="sub" data-i18n-html="pub_note"></p><div id="pubList"></div></section>
+  <section id="edu"><h2 data-i18n="nav_edu"></h2><div id="eduList"></div></section>
+</main>
+<footer>© <span id="yr"></span> Yicheng Xiao · yichengxiao.com</footer>
+
+<script>
+/* ============================================================
+   ✏️ 只需要修改下面 DATA 里的内容即可更新主页
+   ============================================================ */
+const ME = "Yicheng Xiao";   // 论文作者列表中会自动加粗你的名字
+const DATA = {
+  links: [
+    { label: "Email",  href: "mailto:xiaoyicheng25@mails.ucas.ac.cn" },
+    { label: "Google Scholar", href: "#" },
+    { label: "GitHub", href: "#" },
+    { label: "CV", href: "#" },
+  ],
+  en: {
+    name: "Yicheng Xiao",
+    title: "Ph.D. Student · University of Chinese Academy of Sciences",
+    nav_about: "About", nav_news: "News", nav_pubs: "Publications", nav_edu: "Education",
+    bio: `<p>I am a student at the <a href="https://www.ucas.ac.cn/">University of Chinese Academy of Sciences (UCAS)</a>, advised by <a href="#">Prof. XXX</a>.</p>
+          <p>My research interests include <b>[Research Area 1]</b>, <b>[Research Area 2]</b> and <b>[Research Area 3]</b>.</p>`,
+    pub_note: `* equal contribution. See also <a href="#">Google Scholar</a>.`,
+  },
+  zh: {
+    name: "肖以成",
+    title: "博士研究生 · 中国科学院大学",
+    nav_about: "关于我", nav_news: "动态", nav_pubs: "论文", nav_edu: "教育经历",
+    bio: `<p>我目前就读于<a href="https://www.ucas.ac.cn/">中国科学院大学</a>，导师为 <a href="#">XXX 教授</a>。</p>
+          <p>研究兴趣包括 <b>[研究方向一]</b>、<b>[研究方向二]</b> 和 <b>[研究方向三]</b>。</p>`,
+    pub_note: `* 表示共同一作。完整列表见 <a href="#">Google Scholar</a>。`,
+  },
+  news: [
+    { date: "2026.12", en: "Launched my personal homepage 🎉", zh: "个人主页上线 🎉" },
+    { date: "2026.09", en: "Started my Ph.D. at UCAS.", zh: "进入中国科学院大学攻读博士学位。" },
+  ],
+  pubs: [
+    { title: "Paper Title Goes Here",
+      authors: "Yicheng Xiao, Coauthor A, Coauthor B",
+      venue: "Conference Name (e.g., CVPR), 2026",
+      links: { PDF: "#", Code: "#", Project: "#" } },
+  ],
+  edu: [
+    { date: "2026 – Present", en: ["University of Chinese Academy of Sciences", "Ph.D. in XXX"], zh: ["中国科学院大学", "XXX 博士"] },
+    { date: "2021 – 2025",   en: ["XXX University", "B.Eng. in XXX"],                         zh: ["XXX 大学", "XXX 学士"] },
+  ],
+};
+/* ============================================================ */
+
+let lang = localStorage.getItem("lang") || (navigator.language.startsWith("zh") ? "zh" : "en");
+function render() {
+  const T = DATA[lang];
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(e => e.textContent = T[e.dataset.i18n]);
+  document.querySelectorAll("[data-i18n-html]").forEach(e => e.innerHTML = T[e.dataset.i18nHtml]);
+  document.getElementById("langBtn").textContent = lang === "zh" ? "English" : "中文";
+  document.getElementById("links").innerHTML = DATA.links.map(l => `<a href="${l.href}" target="_blank">${l.label}</a>`).join("");
+  document.getElementById("newsList").innerHTML = DATA.news.map(n => `<li><span class="d">${n.date}</span><span>${n[lang]}</span></li>`).join("");
+  document.getElementById("pubList").innerHTML = DATA.pubs.map(p => `
+    <div class="pub"><div class="t">${p.title}</div>
+      <div class="a">${p.authors.replace(ME, `<b>${ME}</b>`)}</div>
+      <div class="v"><i>${p.venue}</i></div>
+      <div class="pl">${Object.entries(p.links).map(([k,v]) => `<a href="${v}" target="_blank">${k}</a>`).join("")}</div></div>`).join("");
+  document.getElementById("eduList").innerHTML = DATA.edu.map(e => `
+    <div class="edu"><div><b>${e[lang][0]}</b><br><span class="d">${e[lang][1]}</span></div><div class="d">${e.date}</div></div>`).join("");
+}
+document.getElementById("langBtn").onclick = () => { lang = lang === "zh" ? "en" : "zh"; localStorage.setItem("lang", lang); render(); };
+document.getElementById("yr").textContent = new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
