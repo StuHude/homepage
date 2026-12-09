@@ -58,7 +58,7 @@
         let html = '';
         years.forEach(year => {
             html += `<h3 id="year-${year}" class="pub-sticky-header">${year}</h3>`;
-            html += publications.filter(p => p.year === year).map(renderPub).join('');
+            html += publications.filter(p => p.year === year).slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(renderPub).join('');
         });
         pubList.innerHTML = html;
     }
