@@ -1,140 +1,161 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yicheng Xiao | 肖以成</title>
-<meta name="description" content="Personal academic homepage of Yicheng Xiao.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
-<style>
-  :root { --fg:#1f2328; --muted:#59636e; --accent:#0b5cad; --bg:#fff; --line:#e5e7eb; --chip:#eef4fb; }
-  @media (prefers-color-scheme: dark) {
-    :root { --fg:#e6edf3; --muted:#9198a1; --accent:#58a6ff; --bg:#0d1117; --line:#30363d; --chip:#16233a; }
-  }
-  * { box-sizing:border-box; }
-  body { margin:0; font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif; color:var(--fg); background:var(--bg); }
-  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
-  .wrap { max-width:900px; margin:0 auto; padding:0 20px; }
-  nav { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); z-index:10; }
-  nav .wrap { display:flex; align-items:center; gap:18px; height:56px; overflow-x:auto; }
-  nav .brand { font-weight:700; margin-right:auto; white-space:nowrap; color:var(--fg); }
-  nav a.l { color:var(--muted); white-space:nowrap; font-size:15px; }
-  #langBtn { border:1px solid var(--line); background:transparent; color:var(--fg); border-radius:6px; padding:3px 10px; cursor:pointer; font-size:14px; }
-  header { display:flex; gap:36px; align-items:center; padding:48px 0 24px; flex-wrap:wrap; }
-  header img { width:170px; height:170px; border-radius:50%; object-fit:cover; border:1px solid var(--line); }
-  header h1 { margin:0 0 4px; font-size:32px; }
-  .sub { color:var(--muted); margin:0 0 12px; }
-  .links { display:flex; flex-wrap:wrap; gap:8px; }
-  .links a { background:var(--chip); padding:3px 12px; border-radius:999px; font-size:14px; }
-  section { padding:20px 0; border-top:1px solid var(--line); scroll-margin-top:60px; }
-  h2 { font-size:22px; margin:8px 0 14px; }
-  ul.news { padding-left:0; list-style:none; margin:0; }
-  ul.news li { display:flex; gap:14px; margin-bottom:6px; }
-  ul.news .d { color:var(--muted); min-width:80px; font-variant-numeric:tabular-nums; }
-  .pub { margin-bottom:18px; }
-  .pub .t { font-weight:600; }
-  .pub .a, .pub .v { color:var(--muted); font-size:15px; }
-  .pub .a b { color:var(--fg); }
-  .pub .v i { color:var(--fg); }
-  .pub .pl a { font-size:13px; border:1px solid var(--line); border-radius:4px; padding:0 6px; margin-right:6px; }
-  .edu { display:flex; justify-content:space-between; gap:12px; margin-bottom:10px; flex-wrap:wrap; }
-  .edu .d { color:var(--muted); }
-  footer { color:var(--muted); font-size:13px; text-align:center; padding:30px 0 40px; border-top:1px solid var(--line); }
-</style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yicheng Xiao</title>
+<meta name="description" content="Yicheng Xiao — Ph.D. student at CASIA (Institute of Automation, Chinese Academy of Sciences), working on multimodal LLMs, fine-grained vision-language understanding and reinforcement learning." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231e3a5f'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>YX</text></svg>" />
+<link rel="stylesheet" href="stylesheet.css" />
 </head>
 <body>
-<nav><div class="wrap">
-  <a class="brand" href="#" data-i18n="name"></a>
-  <a class="l" href="#about" data-i18n="nav_about"></a>
-  <a class="l" href="#news" data-i18n="nav_news"></a>
-  <a class="l" href="#pubs" data-i18n="nav_pubs"></a>
-  <a class="l" href="#edu" data-i18n="nav_edu"></a>
-  <button id="langBtn">中文</button>
-</div></nav>
 
-<main class="wrap">
-  <header>
-    <!-- 把你的照片命名为 photo.jpg 放在同一文件夹即可 -->
-    <img src="photo.jpg" alt="photo" onerror="this.src='https://api.dicebear.com/9.x/initials/svg?seed=YX&backgroundColor=0b5cad'">
-    <div>
-      <h1 data-i18n="name"></h1>
-      <p class="sub" data-i18n="title"></p>
-      <div class="links" id="links"></div>
+<div class="top-navbar" id="nav">
+  <div class="container">
+    <div class="navbar-left"><span class="navbar-title">Yicheng Xiao</span></div>
+    <div class="navbar-right">
+      <a href="#home">Home</a>
+      <a href="#news">News</a>
+      <a href="#publications-anchor">Publications</a>
+      <a href="#education">Education</a>
+      <a href="#honors">Honors</a>
+      <a href="#contact">Contact</a>
     </div>
-  </header>
+  </div>
+</div>
 
-  <section id="about"><h2 data-i18n="nav_about"></h2><div data-i18n-html="bio"></div></section>
-  <section id="news"><h2 data-i18n="nav_news"></h2><ul class="news" id="newsList"></ul></section>
-  <section id="pubs"><h2 data-i18n="nav_pubs"></h2><p class="sub" data-i18n-html="pub_note"></p><div id="pubList"></div></section>
-  <section id="edu"><h2 data-i18n="nav_edu"></h2><div id="eduList"></div></section>
+<div class="page-container">
+
+<aside class="sidebar">
+<div class="photo-wrap">
+<!-- 把你的照片放到 assets/portrait.jpg 即可替换 -->
+<img src="assets/portrait.jpg" alt="Yicheng Xiao" width="160" onerror="this.onerror=null;this.src='https://api.dicebear.com/9.x/initials/svg?seed=YX&backgroundColor=1e3a5f&fontWeight=700'" />
+</div>
+<div class="sidebar-name">Yicheng Xiao</div>
+<div class="sidebar-meta">Ph.D. Student, CASIA</div>
+<div class="sidebar-meta"><a href="mailto:xiaoyicheng25@mails.ucas.ac.cn">xiaoyicheng25@mails.ucas.ac.cn</a></div>
+<div class="sidebar-meta sidebar-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Beijing, China</div>
+</aside>
+
+<main class="main-col">
+
+<div id="home"></div>
+<section class="profile-info">
+
+<name>Yicheng Xiao (肖以成)</name> <span class="lang-toggle" id="lang-toggle" role="button" tabindex="0">中文</span>
+<div class="lang-en">
+<p>
+I am currently a Ph.D. student (direct M.S.–Ph.D. program) at the <strong>Institute of Automation, Chinese Academy of Sciences (CASIA)</strong> and the <strong>University of Chinese Academy of Sciences (UCAS)</strong>, working in the <strong>Zidong Taichu Large Model Research Center</strong>. Before that, I received my B.Eng. degree in Software Engineering from <strong>Southeast University</strong>.
+</p>
+<p>My research focuses on <strong>multimodal large language models (MLLMs)</strong>, mainly in the following directions:</p>
+<ul>
+  <li><strong>Fine-grained vision-language understanding.</strong> Region- and pixel-level alignment between vision and language, such as any-granularity pixel-text alignment (PixCLIP) and pixel-level MLLMs that unify segmentation and region captioning (PixVL).</li>
+  <li><strong>Multimodal reasoning.</strong> Making MLLMs reason more reliably over visual evidence, e.g., latent memory for vision-language reasoning and resolving the interference between reasoning and perception.</li>
+  <li><strong>Reinforcement learning for MLLMs.</strong> Going beyond scalar rewards with token-level feedback and on-policy self-distillation for pixel-level MLLMs.</li>
+</ul>
+</div>
+<div class="lang-zh" hidden>
+<p>
+我目前是<strong>中国科学院自动化研究所（CASIA）</strong>硕博连读研究生（推免），就读于<strong>中国科学院大学（UCAS）</strong>，所在团队为<strong>紫东太初大模型研究中心</strong>。本科毕业于<strong>东南大学</strong>软件工程专业。
+</p>
+<p>我的研究聚焦于<strong>多模态大模型（MLLM）</strong>，主要包括以下方向：</p>
+<ul>
+  <li><strong>细粒度视觉-语言理解。</strong>研究区域级、像素级的视觉-语言对齐，例如任意粒度像素-文本对齐（PixCLIP），以及统一分割与区域描述的像素级多模态大模型（PixVL）。</li>
+  <li><strong>多模态推理。</strong>让多模态大模型更可靠地基于视觉证据进行推理，例如面向视觉-语言推理的隐式记忆机制，以及缓解推理与感知之间的相互干扰。</li>
+  <li><strong>多模态大模型的强化学习。</strong>超越标量奖励，利用 token 级反馈与在线策略自蒸馏提升像素级多模态大模型。</li>
+</ul>
+</div>
+<p class="profile-links">
+<a href="mailto:xiaoyicheng25@mails.ucas.ac.cn">Email</a>
+<a href="https://github.com/StuHude" target="_blank" rel="noopener">GitHub</a>
+<!-- 有 Google Scholar / OpenReview 主页后，取消下面两行的注释并替换链接 -->
+<!-- <a href="https://scholar.google.com/citations?user=XXXX" target="_blank" rel="noopener">Google Scholar</a> -->
+<!-- <a href="https://openreview.net/profile?id=~Yicheng_Xiao1" target="_blank" rel="noopener">OpenReview</a> -->
+<!-- 把简历 PDF 放到 assets/CV.pdf 后取消注释 -->
+<!-- <a href="assets/CV.pdf" target="_blank" rel="noopener">CV</a> -->
+</p>
+
+</section>
+
+<h2 id="news">News</h2>
+<ul class="news-list">
+<!-- ⚠️ 以下日期为估计值，请按实际录用时间修改 -->
+<li><strong>[2026-08]</strong> Two papers (<strong>Stable-MM-R1</strong> and <strong>Token-Disentangled Latent TTS</strong>) are accepted to <strong>EMNLP 2026</strong>.</li>
+<li><strong>[2026-05]</strong> <strong>PixCLIP</strong> and <strong>Dual-Latent Memory Routing</strong> (<span style="color:var(--red);font-weight:700">Spotlight</span>) are accepted to <strong>ICML 2026</strong>.</li>
+<li><strong>[2026-03]</strong> <strong>DriveGen3D</strong> is accepted to <strong>ICME 2026</strong> as an <span style="color:var(--red);font-weight:700">Oral</span> presentation.</li>
+<li><strong>[2025-09]</strong> Joined <strong>CASIA</strong> as a direct M.S.–Ph.D. student.</li>
+<li><strong>[2025-06]</strong> Graduated from <strong>Southeast University</strong> (B.Eng. in Software Engineering).</li>
+<li><strong>[2025-01]</strong> <strong>TransDiff</strong> is accepted to <strong>ICRA 2025</strong>.</li>
+</ul>
+
+<h2 id="publications-anchor">Publications</h2>
+<div class="pub-switch-row">
+  <span class="pub-switch" id="show-selected">Show selected</span> /
+  <span class="pub-switch" id="show-date">Show by date</span> /
+  <span class="pub-switch" id="show-topic">Show by topic</span>
+</div>
+<p id="pub-years"></p>
+<p id="pub-topics"></p>
+<div id="publications-list"></div>
+<p><sup>*</sup> Equal contribution</p>
+
+<h2 id="education">Education</h2>
+<ul class="cv-list">
+  <li class="cv-item">
+    <div class="cv-logo"><img src="assets/casia.jpg" alt="Institute of Automation, Chinese Academy of Sciences" /></div>
+    <div class="cv-body">
+      <div class="cv-row">
+        <span class="cv-institution">Institute of Automation, Chinese Academy of Sciences (CASIA)</span>
+        <span class="cv-date">2025 — Present</span>
+      </div>
+      <div class="cv-role">M.S.–Ph.D. Student, Zidong Taichu Large Model Research Center, Beijing</div>
+      <div class="cv-detail">Admitted via recommendation (exempt from entrance exam).</div>
+    </div>
+  </li>
+  <li class="cv-item">
+    <div class="cv-logo"><img src="assets/ucas.svg" alt="University of Chinese Academy of Sciences" /></div>
+    <div class="cv-body">
+      <div class="cv-row">
+        <span class="cv-institution">University of Chinese Academy of Sciences (UCAS)</span>
+        <span class="cv-date">2025 — Present</span>
+      </div>
+      <div class="cv-role">M.S.–Ph.D. Student, Beijing</div>
+    </div>
+  </li>
+  <li class="cv-item">
+    <div class="cv-logo"><img src="assets/seu.svg" alt="Southeast University" /></div>
+    <div class="cv-body">
+      <div class="cv-row">
+        <span class="cv-institution">Southeast University</span>
+        <span class="cv-date">2021 — 2025</span>
+      </div>
+      <div class="cv-role">B.Eng. in Software Engineering, Nanjing</div>
+      <div class="cv-detail">Ranking: 7 / 89.</div>
+    </div>
+  </li>
+</ul>
+
+<h2 id="honors">Honors &amp; Awards</h2>
+<ul>
+  <li><strong>First Prize (National)</strong>, the 5th National AI Algorithm Elite Competition (第五届人工智能算法精英赛全国一等奖)</li>
+  <li><strong>Project Leader</strong>, National College Students' Innovation and Entrepreneurship Training Program — concluded with <em>Excellent</em> rating (国家级创新创业项目负责人，结项优秀)</li>
+  <li><strong>Zhishan Scholarship</strong>, Southeast University (至善学子奖学金)</li>
+</ul>
+
+<h2 id="contact">Contact</h2>
+<p>
+Reach me at <a href="mailto:xiaoyicheng25@mails.ucas.ac.cn">xiaoyicheng25@mails.ucas.ac.cn</a>. Discussions and collaborations are always welcome!
+</p>
+
+<footer class="site-footer">
+<p>© 2026 Yicheng Xiao · Beijing. Last updated: <span id="last-updated"></span></p>
+</footer>
+
 </main>
-<footer>© <span id="yr"></span> Yicheng Xiao · yichengxiao.com</footer>
 
-<script>
-/* ============================================================
-   ✏️ 只需要修改下面 DATA 里的内容即可更新主页
-   ============================================================ */
-const ME = "Yicheng Xiao";   // 论文作者列表中会自动加粗你的名字
-const DATA = {
-  links: [
-    { label: "Email",  href: "mailto:xiaoyicheng25@mails.ucas.ac.cn" },
-    { label: "Google Scholar", href: "#" },
-    { label: "GitHub", href: "#" },
-    { label: "CV", href: "#" },
-  ],
-  en: {
-    name: "Yicheng Xiao",
-    title: "Ph.D. Student · University of Chinese Academy of Sciences",
-    nav_about: "About", nav_news: "News", nav_pubs: "Publications", nav_edu: "Education",
-    bio: `<p>I am a student at the <a href="https://www.ucas.ac.cn/">University of Chinese Academy of Sciences (UCAS)</a>, advised by <a href="#">Prof. XXX</a>.</p>
-          <p>My research interests include <b>[Research Area 1]</b>, <b>[Research Area 2]</b> and <b>[Research Area 3]</b>.</p>`,
-    pub_note: `* equal contribution. See also <a href="#">Google Scholar</a>.`,
-  },
-  zh: {
-    name: "肖以成",
-    title: "博士研究生 · 中国科学院大学",
-    nav_about: "关于我", nav_news: "动态", nav_pubs: "论文", nav_edu: "教育经历",
-    bio: `<p>我目前就读于<a href="https://www.ucas.ac.cn/">中国科学院大学</a>，导师为 <a href="#">XXX 教授</a>。</p>
-          <p>研究兴趣包括 <b>[研究方向一]</b>、<b>[研究方向二]</b> 和 <b>[研究方向三]</b>。</p>`,
-    pub_note: `* 表示共同一作。完整列表见 <a href="#">Google Scholar</a>。`,
-  },
-  news: [
-    { date: "2026.12", en: "Launched my personal homepage 🎉", zh: "个人主页上线 🎉" },
-    { date: "2026.09", en: "Started my Ph.D. at UCAS.", zh: "进入中国科学院大学攻读博士学位。" },
-  ],
-  pubs: [
-    { title: "Paper Title Goes Here",
-      authors: "Yicheng Xiao, Coauthor A, Coauthor B",
-      venue: "Conference Name (e.g., CVPR), 2026",
-      links: { PDF: "#", Code: "#", Project: "#" } },
-  ],
-  edu: [
-    { date: "2026 – Present", en: ["University of Chinese Academy of Sciences", "Ph.D. in XXX"], zh: ["中国科学院大学", "XXX 博士"] },
-    { date: "2021 – 2025",   en: ["XXX University", "B.Eng. in XXX"],                         zh: ["XXX 大学", "XXX 学士"] },
-  ],
-};
-/* ============================================================ */
+</div>
 
-let lang = localStorage.getItem("lang") || (navigator.language.startsWith("zh") ? "zh" : "en");
-function render() {
-  const T = DATA[lang];
-  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-  document.querySelectorAll("[data-i18n]").forEach(e => e.textContent = T[e.dataset.i18n]);
-  document.querySelectorAll("[data-i18n-html]").forEach(e => e.innerHTML = T[e.dataset.i18nHtml]);
-  document.getElementById("langBtn").textContent = lang === "zh" ? "English" : "中文";
-  document.getElementById("links").innerHTML = DATA.links.map(l => `<a href="${l.href}" target="_blank">${l.label}</a>`).join("");
-  document.getElementById("newsList").innerHTML = DATA.news.map(n => `<li><span class="d">${n.date}</span><span>${n[lang]}</span></li>`).join("");
-  document.getElementById("pubList").innerHTML = DATA.pubs.map(p => `
-    <div class="pub"><div class="t">${p.title}</div>
-      <div class="a">${p.authors.replace(ME, `<b>${ME}</b>`)}</div>
-      <div class="v"><i>${p.venue}</i></div>
-      <div class="pl">${Object.entries(p.links).map(([k,v]) => `<a href="${v}" target="_blank">${k}</a>`).join("")}</div></div>`).join("");
-  document.getElementById("eduList").innerHTML = DATA.edu.map(e => `
-    <div class="edu"><div><b>${e[lang][0]}</b><br><span class="d">${e[lang][1]}</span></div><div class="d">${e.date}</div></div>`).join("");
-}
-document.getElementById("langBtn").onclick = () => { lang = lang === "zh" ? "en" : "zh"; localStorage.setItem("lang", lang); render(); };
-document.getElementById("yr").textContent = new Date().getFullYear();
-render();
-</script>
+<script src="publications.js"></script>
+<script src="main.js"></script>
 </body>
 </html>
