@@ -51,7 +51,7 @@ const publications = [
   {
     year: 2026,
     selected: true,
-    topics: ["Fine-grained Vision-Language Understanding", "Reinforcement Learning"],
+    topics: ["Fine-grained Vision-Language Understanding"],
     image: "assets/pubs/pixelopsd.png",
     date: "2026-11",
     title: "Pixel-OPSD: Beyond Scalar Rewards for Pixel-Level MLLMs via On-Policy Self-Distillation",
@@ -63,7 +63,7 @@ const publications = [
   {
     year: 2026,
     selected: true,
-    topics: ["Streaming Video Understanding", "Multimodal Reasoning"],
+    topics: ["Streaming Video Understanding"],
     image: "assets/pubs/thinking.png",
     date: "2026-11",
     title: "Thinking without Speaking: Continuous Latent Reasoning for Streaming Video Understanding",
@@ -87,7 +87,7 @@ const publications = [
   {
     year: 2026,
     selected: true,
-    topics: ["Reinforcement Learning"],
+    topics: ["Multimodal Reasoning"],
     image: "assets/pubs/factoropd.png",
     date: "2026-09",
     title: "FACTOR-OPD: Allocate Reward-Specific Credit Before Combining Policy Gradients",
@@ -111,7 +111,7 @@ const publications = [
   {
     year: 2026,
     selected: true,
-    topics: ["Multimodal Reasoning", "Reinforcement Learning"],
+    topics: ["Multimodal Reasoning"],
     image: "assets/pubs/stablemm.png",
     date: "2026-08",
     title: "Stable-MM-R1: Anchoring Multimodal Reasoning Dynamics via Entropy-Guided Stratification",
