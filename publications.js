@@ -46,7 +46,7 @@ const publications = [
     topics: ["Fine-grained Vision-Language Understanding", "Reinforcement Learning"],
     image: "assets/pubs/pixelopsd.png",
     title: "Pixel-OPSD: Beyond Scalar Rewards for Pixel-Level MLLMs via On-Policy Self-Distillation",
-    authors: `${ME}, et al.`,
+    authors: `${ME}<sup>*</sup>, Yanwen Ding<sup>*</sup>, Yucheng Wu, Zhengbo Zhang, Gengsheng Li, Hongyan An, Hao-Xuan Ma, Jialie Shen, Haiyun Guo, Jinqiao Wang`,
     shortVenue: "Under Review",
     highlighted: false,
     links: [{ label: "OpenReview", url: "https://openreview.net/forum?id=lJR5LEIuJi" }]
