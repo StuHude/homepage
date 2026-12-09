@@ -29,7 +29,7 @@
 <aside class="sidebar">
 <div class="photo-wrap">
 <!-- 把你的照片放到 assets/portrait.jpg 即可替换 -->
-<img src="assets/portrait.jpg" alt="Yicheng Xiao" width="160" onerror="this.onerror=null;this.src='https://api.dicebear.com/9.x/initials/svg?seed=YX&backgroundColor=1e3a5f&fontWeight=700'" />
+<img src="assets/portrait.jpg" alt="Yicheng Xiao" width="160" />
 </div>
 <div class="sidebar-name">Yicheng Xiao</div>
 <div class="sidebar-meta">Ph.D. Student, CASIA</div>
@@ -50,7 +50,7 @@ I am currently a Ph.D. student (direct M.S.–Ph.D. program) at the <strong>Inst
 <p>My research focuses on <strong>multimodal large language models (MLLMs)</strong>, mainly in the following directions:</p>
 <ul>
   <li><strong>Fine-grained vision-language understanding.</strong> Region- and pixel-level alignment between vision and language, such as any-granularity pixel-text alignment (PixCLIP) and pixel-level MLLMs that unify segmentation and region captioning (PixVL).</li>
-  <li><strong>Multimodal reasoning.</strong> Making MLLMs reason more reliably over visual evidence, e.g., latent memory for vision-language reasoning and resolving the interference between reasoning and perception.</li>
+  <li><strong>Multimodal reasoning.</strong> Making MLLMs reason more reliably over visual evidence, e.g., latent memory routing and token-level latent test-time scaling for vision-language reasoning.</li>
   <li><strong>Reinforcement learning for MLLMs.</strong> Going beyond scalar rewards with token-level feedback and on-policy self-distillation for pixel-level MLLMs.</li>
 </ul>
 </div>
@@ -61,7 +61,7 @@ I am currently a Ph.D. student (direct M.S.–Ph.D. program) at the <strong>Inst
 <p>我的研究聚焦于<strong>多模态大模型（MLLM）</strong>，主要包括以下方向：</p>
 <ul>
   <li><strong>细粒度视觉-语言理解。</strong>研究区域级、像素级的视觉-语言对齐，例如任意粒度像素-文本对齐（PixCLIP），以及统一分割与区域描述的像素级多模态大模型（PixVL）。</li>
-  <li><strong>多模态推理。</strong>让多模态大模型更可靠地基于视觉证据进行推理，例如面向视觉-语言推理的隐式记忆机制，以及缓解推理与感知之间的相互干扰。</li>
+  <li><strong>多模态推理。</strong>让多模态大模型更可靠地基于视觉证据进行推理，例如面向视觉-语言推理的隐式记忆路由，以及 token 级隐空间测试时扩展。</li>
   <li><strong>多模态大模型的强化学习。</strong>超越标量奖励，利用 token 级反馈与在线策略自蒸馏提升像素级多模态大模型。</li>
 </ul>
 </div>
@@ -71,14 +71,13 @@ I am currently a Ph.D. student (direct M.S.–Ph.D. program) at the <strong>Inst
 <!-- 有 Google Scholar / OpenReview 主页后，取消下面两行的注释并替换链接 -->
 <!-- <a href="https://scholar.google.com/citations?user=XXXX" target="_blank" rel="noopener">Google Scholar</a> -->
 <!-- <a href="https://openreview.net/profile?id=~Yicheng_Xiao1" target="_blank" rel="noopener">OpenReview</a> -->
-<!-- 把简历 PDF 放到 assets/CV.pdf 后取消注释 -->
-<!-- <a href="assets/CV.pdf" target="_blank" rel="noopener">CV</a> -->
 </p>
 
 </section>
 
 <h2 id="news">News</h2>
 <ul class="news-list">
+<li><strong>[2026-12]</strong> <strong>PixVL</strong> is accepted to <strong>AAAI 2027</strong>.</li>
 <!-- ⚠️ 以下日期为估计值，请按实际录用时间修改 -->
 <li><strong>[2026-08]</strong> Two papers (<strong>Stable-MM-R1</strong> and <strong>Token-Disentangled Latent TTS</strong>) are accepted to <strong>EMNLP 2026</strong>.</li>
 <li><strong>[2026-05]</strong> <strong>PixCLIP</strong> and <strong>Dual-Latent Memory Routing</strong> (<span style="color:var(--red);font-weight:700">Spotlight</span>) are accepted to <strong>ICML 2026</strong>.</li>

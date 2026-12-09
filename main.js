@@ -79,7 +79,7 @@
             <table class="publication-table">
             <tr>
                 ${hasImage ? `<td class="pub-img-cell">
-                    <img src="${pub.image}" alt="pub-img" class="pub-img" loading="lazy">
+                    <img src="${pub.image}" alt="pub-img" class="pub-img" loading="lazy" onerror="this.parentElement.remove()">
                 </td>` : ''}
                 <td class="pub-text-cell">
                     <div class="publication-title">${pub.title}</div>
